@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  html.dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+
+  /* Smooth, classroom-friendly focus rings. */
+  :focus-visible {
+    @apply outline-none ring-4 ring-brand-300/60;
+  }
+}
+
+@layer components {
+  /* Reusable card surface used across the app. */
+  .card {
+    @apply rounded-3xl bg-white shadow-card ring-1 ring-slate-200/70;
+  }
+
+  html.dark .card {
+    @apply bg-slate-900 ring-slate-700/60;
+  }
+
+  /* Large, high-contrast primary button for smart boards. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3
+           text-lg font-semibold transition-all duration-200
+           focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-soft hover:bg-brand-700 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-brand-700 ring-2 ring-brand-200 hover:bg-brand-50
+           active:scale-[0.98];
+  }
+
+  html.dark .btn-secondary {
+    @apply bg-slate-800 text-brand-200 ring-slate-700 hover:bg-slate-700;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-slate-600 hover:bg-slate-100;
+  }
+
+  html.dark .btn-ghost {
+    @apply text-slate-300 hover:bg-slate-800;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars but keep scrolling (used by the history sidebar). */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
